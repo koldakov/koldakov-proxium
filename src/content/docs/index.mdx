@@ -19,6 +19,7 @@ hero:
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components'
 import { Image } from 'astro:assets'
+import benchmarkThroughput from '../../assets/benchmark-throughput.svg'
 import policyRules from '../../assets/policy-rules.png'
 
 ```bash
@@ -57,6 +58,17 @@ A policy rule: 1 Mbit/s in working hours, except GitHub and Atlassian. Applies i
   </Card>
 </CardGrid>
 
+## Fast
+
+<Image
+  src={benchmarkThroughput}
+  alt="Download speed through the proxy: 3proxy 92, Squid 81, Proxium 60, Dante 22 Gbit/s"
+/>
+
+Six times a 10 Gbit/s link on 4 cores, 16,000 new tunnels a second, half the memory of Squid. Need more: add
+workers and servers, limits and quotas hold across all of them. See the [benchmark](/benchmark/apple-m4/) against
+Squid, 3proxy and Dante.
+
 ## Read next
 
 <CardGrid>
@@ -69,6 +81,11 @@ A policy rule: 1 Mbit/s in working hours, except GitHub and Atlassian. Applies i
     title="Introduction"
     description="Why Proxium, what it does and how it works."
     href="/start/introduction/"
+  />
+  <LinkCard
+    title="Benchmark"
+    description="Speed, connections and memory against Squid, 3proxy and Dante."
+    href="/benchmark/apple-m4/"
   />
   <LinkCard
     title="Policies"

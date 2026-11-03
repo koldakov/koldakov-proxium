@@ -29,8 +29,8 @@ export default defineConfig({
       lastUpdated: true,
       plugins: [
         starlightVersions({
-          current: { label: '0.3.0' },
-          versions: [{ slug: '0.2.0' }, { slug: '0.1.1' }, { slug: '0.1.0' }],
+          current: { label: '0.4.0' },
+          versions: [{ slug: '0.3.0' }, { slug: '0.2.0' }, { slug: '0.1.1' }, { slug: '0.1.0' }],
           exclude: ['project/**'],
         }),
         // Out of llms-small.txt, at the end of llms-full.txt.
@@ -38,6 +38,7 @@ export default defineConfig({
       ],
       sidebar: [
         { label: 'Start here', items: [{ autogenerate: { directory: 'start' } }] },
+        { label: 'Benchmark', items: [{ autogenerate: { directory: 'benchmark' } }] },
         { label: 'Installation', items: [{ autogenerate: { directory: 'installation' } }] },
         { label: 'Proxy', items: [{ autogenerate: { directory: 'proxy' } }] },
         { label: 'Admin UI', items: [{ autogenerate: { directory: 'admin' } }] },

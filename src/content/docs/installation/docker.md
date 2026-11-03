@@ -8,7 +8,7 @@ sidebar:
 One image runs everything: the proxy, the API, the admin UI, PostgreSQL and Redis. State lives in one volume.
 
 The image is `ikoldakov/proxium` on Docker Hub and `ghcr.io/koldakov/proxium` on GitHub, for amd64 and arm64.
-`latest` is the last release, a version like `0.3.0` pins it, `edge` is the current `main`, not released yet.
+`latest` is the last release, a version like `0.4.0` pins it, `edge` is the current `main`, not released yet.
 
 :::caution[`edge` isn't for production]
 `edge` is for trying what's coming. It's built from every commit to `main`, and a commit may change what an
@@ -83,8 +83,9 @@ Docker Desktop on macOS and Windows runs containers in a VM, they don't see the 
 Every variable from [Configuration](/reference/configuration/) works with `-e`, Docker-only ones are under
 [Docker](/reference/configuration/#docker). Both must be of the [supported versions](/installation/supported-versions/).
 
-Give `docker stop` time for open connections: `--stop-timeout 40`. Leave a few seconds over
-`PROXY_GRACEFUL_TIMEOUT`: closing connections release their places in Redis, up to the two Redis timeouts.
+Give `docker stop` time for open connections: `--stop-timeout 50`. Leave about 20 seconds over
+`PROXY_GRACEFUL_TIMEOUT`: closing connections release their places in Redis, up to the two Redis timeouts, and the
+proxy reports its stop to the admin.
 
 ## Commands
 

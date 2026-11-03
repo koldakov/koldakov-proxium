@@ -19,6 +19,15 @@ an edit and a reload, every admin needs shell access. Proxium keeps all of it in
   accounts, an accountant sees traffic, neither touches TLS.
 - **One port for everything.** HTTP, SOCKS5 and TLS on the same port, detected automatically.
 
+## Benchmark
+
+![Download speed through the proxy: 3proxy 92, Squid 81, Proxium 60, Dante 22 Gbit/s](../../../assets/benchmark-throughput.svg)
+
+Proxium fills a 10 Gbit/s link six times over on 4 cores, opens 16,000 new tunnels a second, outruns Dante on
+SOCKS5 and uses half the memory of Squid. Need more: add workers and servers, limits and quotas hold across all of
+them. And it's the only one of the four you manage in a browser. Method, all results and the configs of the
+contenders: [Benchmark](/benchmark/apple-m4/).
+
 ## Features
 
 **Proxy**
